@@ -8,7 +8,7 @@ görsel veya dosya olarak dışa aktarır.
 
 ```bash
 npm install     # RDKit WASM dosyalarını public/ altına da kopyalar
-npm run dev     # http://localhost:5173
+npm run dev     # http://localhost:5173/kimya/
 ```
 
 `npm test` testleri, `npm run build` üretim derlemesini çalıştırır.
@@ -39,7 +39,12 @@ Yeni sürümler sessizce devralınır (`registerType: 'autoUpdate'`).
 > çalışır. `dist/` klasörünün **içindekileri** statik olarak sunmanız yeterli;
 > sunucu tarafı yok.
 >
-> **IIS (Windows hosting, `chemdraw.maege.tr`):** ek dosya gerekmez. Manifest
+> **Adres:** uygulama `https://maege.xyz/kimya/` alt klasöründe yayınlanır. Yol
+> `vite.config.ts` içindeki `BASE` sabitindedir; derleme yolları, manifest ve
+> service worker kapsamı ile RDKit dosyalarının yolu bundan türer. Başka bir
+> klasöre ya da köke taşınacaksa yalnız bu sabit değişir.
+>
+> **IIS (eski yayın yeri `chemdraw.maege.tr`, kök dizinde):** ek dosya gerekmez. Manifest
 > bilerek `manifest.json` adıyla üretilir, çünkü IIS `.webmanifest` uzantısını
 > tanımaz ve dosya dursa bile 404 verir. HTTPS yönlendirmesini Plesk'teki
 > "HTTP'den HTTPS'e kalıcı yönlendirme" ayarından açın.
@@ -49,7 +54,8 @@ Yeni sürümler sessizce devralınır (`registerType: 'autoUpdate'`).
 > `maege.tr` (Blazor Server) 503 ile çöktü; yalnız Blazor'u yeniden yayımlamak
 > düzeltti. Dosya bu yüzden derlemeye girmiyor.
 >
-> **Apache (Bluehost vb.):** `dist/` içindeki `.htaccess` sıkıştırma, MIME türleri,
+> **Apache (Bluehost, `maege.xyz`):** `dist/` içindekiler `public_html/kimya/`
+> klasörüne yüklenir. `dist/` içindeki `.htaccess` sıkıştırma, MIME türleri,
 > HTTPS ve önbellek kurallarını getirir. Gizli dosya olduğu için yükleme aracında
 > gizli dosyaları göster seçeneğini açın.
 
@@ -156,7 +162,7 @@ doğru/yanlış değil, *neden* yanlış olduğunu da söyler:
 | İskelet aynı, yük farklı | Yükleri kontrol edin (asetik asit ↔ asetat) |
 | Formül aynı, bağlanma farklı | Bu bir izomer (etanol ↔ dimetil eter) |
 
-Belirli bir görevi bağlantıyla paylaşabilirsiniz: `maege.tr/#gorev=aspirin`.
+Belirli bir görevi bağlantıyla paylaşabilirsiniz: `maege.xyz/kimya/#gorev=aspirin`.
 
 ### Görünüm ve ayarlar
 

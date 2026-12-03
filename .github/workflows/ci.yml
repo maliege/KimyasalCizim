@@ -3,7 +3,7 @@
 #
 # Sunucuya yuklenecek dosyalar boylece yerel makineye bagli kalmaz:
 # Actions sekmesinde calismanin sayfasindan "dist" arsivini indirip
-# icindekileri public_html'e kopyalamak yeterli.
+# icindekileri public_html/kimya/ klasorune kopyalamak yeterli.
 name: CI
 
 on:

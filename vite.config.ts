@@ -9,7 +9,13 @@ import { VitePWA } from 'vite-plugin-pwa';
 const require = createRequire(import.meta.url);
 const rdkitVersion = (require('@rdkit/rdkit/package.json') as { version: string }).version;
 
+// Uygulama maege.xyz/kimya/ alt klasorunde yayinlanir. Bu tek sabit derleme
+// yolunu, manifest kapsamini ve service worker kapsamini belirler; RDKit yolu
+// da import.meta.env.BASE_URL uzerinden buna uyar.
+const BASE = '/kimya/';
+
 export default defineConfig({
+  base: BASE,
   plugins: [
     react(),
     VitePWA({
@@ -29,8 +35,8 @@ export default defineConfig({
           'özelliklerini anında görün.',
         lang: 'tr',
         dir: 'ltr',
-        start_url: '/',
-        scope: '/',
+        start_url: BASE,
+        scope: BASE,
         display: 'standalone',
         orientation: 'any',
         theme_color: '#2563eb',

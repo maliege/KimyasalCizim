@@ -16,7 +16,7 @@ let modulePromise: Promise<RDKitModule> | null = null;
 export function initRdkit(): Promise<RDKitModule> {
   if (!modulePromise) {
     modulePromise = window
-      .initRDKitModule({ locateFile: () => '/RDKit_minimal.wasm' })
+      .initRDKitModule({ locateFile: () => `${import.meta.env.BASE_URL}RDKit_minimal.wasm` })
       .then((rdkit) => {
         // Halkali yapilarda belirgin sekilde daha temiz duzen uretir.
         rdkit.prefer_coordgen(true);
